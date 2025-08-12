@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Phish Goose</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">🦢 Phish Goose</div>
+        <div class="hud">
+          <span class="pill">Очки: <b id="score">0</b></span>
+          <span class="pill">Жизни: <span id="lives">❤️❤️❤️</span></span>
+          <span class="pill">Точность: <b id="acc">100%</b></span>
+          <span class="pill" id="shieldPill">Щиты: <b id="shield">0</b></span>
+          <button id="btnPause" title="Пауза (P)">⏸</button>
+          <button id="btnRestart" title="Сначала (R)">↻</button>
+          <button id="btnTrain" title="Тренировка">🎓 Тренировка</button>
+        </div>
+      </header>
+
+      <main>
+        <canvas
+          id="game"
+          width="920"
+          height="600"
+          aria-label="Игровое поле"
+        ></canvas>
+        <aside class="legend">
+          <h3>Цель</h3>
+          <p>
+            Лови <span class="safe">безопасные</span> объекты — очки. Избегай
+            <span class="phish">фишинга</span> — жизнь минус.
+          </p>
+          <h3>Управление</h3>
+          <ul>
+            <li>← → или мышь</li>
+            <li>P — пауза</li>
+            <li>R — рестарт</li>
+          </ul>
+          <details open>
+            <summary>Примеры</summary>
+            <ul class="examples">
+              <li class="safe">docs.google.com — «доступ»</li>
+              <li class="safe">zoom.us/j/... — «встреча»</li>
+              <li class="phish">invoice.pdf.exe — «двойное расширение»</li>
+              <li class="phish">paypaI.com — «подмена символа»</li>
+            </ul>
+          </details>
+        </aside>
+      </main>
+
+      <div
+        id="toast"
+        class="toast hidden"
+        role="status"
+        aria-live="polite"
+      ></div>
+      <footer>
+        <small
+          >Демо: анимированный гусь, щит, «кря», точность, обучение и
+          тренировка.</small
+        >
+      </footer>
+
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <h2>Phish Goose</h2>
+          <p>Лови безопасные — избегай фишинг. Готов?</p>
+          <button id="btnStart">Старт</button>
+        </div>
+      </div>
+
+      <div
+        id="learnOverlay"
+        class="overlay hidden"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div class="panel">
+          <h3 id="learnTitle">Почему это ошибка?</h3>
+          <p id="learnText"></p>
+          <button id="learnOk">Понятно</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
